@@ -1,0 +1,121 @@
+---
+title: "Municipal Water Infrastructure Asset Analysis"
+author: "Shoumen Paul"
+output:
+  html_document:
+    self_contained: true
+    theme: readable
+    highlight: tango
+    toc: true
+    toc_depth: 2
+---
+
+**AI Assistance Declaration:** I used ChatGPT for documentation, layout and review of existing R examples. Selected prompts included “Here’s my R script description. Suggest Markdown formatting and code block examples.” “Can you please create this file?” “Add syntax highlighting and improve section organization (e.g., # Purpose, ## Inputs, ## Outputs).” and “Is the Markdown consistent with RMarkdown best practices?” I verified outputs using Google Sheets, RStudio and visual inspection of the original chart. All final calculations are done by myself. I am responsible for the accuracy and originality of this work.
+
+**CDI College · BDA400 · Data Science Tools and Techniques · Assignment 1**
+
+# Purpose
+
+`water_asset_analysis.R` checks a synthetic pipe inventory and describes its condition. The 20 water mains span **5,239.9 metres**. The analysis counts mains by condition and summarizes how their lengths vary.
+
+## Inputs
+
+- Keep this document, `water_asset_analysis.R` and `water_assets.csv` together in the project folder.
+- Save the chart at `images/water_asset_condition.png` relative to that folder.
+
+| Fields | Interpretation |
+|---|---|
+| `Asset_ID`, `Asset_Type` | Unique main identifier and distribution or transmission role |
+| `Installation_Year`, `Inspection_Year` | Years used to check the sequence of events |
+| `Material`, `Diameter_mm`, `Length_m` | Pipe material, diameter in millimetres and length in metres |
+| `Condition_Rating` | 1 Excellent, 2 Good, 3 Fair, 4 Poor, 5 Very Poor |
+
+## Software requirements
+
+The original analysis used R 4.6.2 and RStudio Desktop on Windows.
+
+- **Analysis and chart** — Base R, `ggplot2` and `scales`
+- **HTML report** — `rmarkdown`, `knitr` and Pandoc (included with RStudio Desktop)
+
+# Analysis workflow
+
+The excerpts below document the original script. They use `eval=FALSE` so knitting displays the code without rerunning the analysis. Run the saved R script to reproduce the results.
+
+## Import the inventory
+
+The relative path lets another reader use the same folder structure on a different computer.
+
+```{r import-inventory, eval=FALSE}
+water_assets <- read.csv("water_assets.csv")
+```
+
+## Inspect the fields
+
+Check for 20 rows and eight fields. The asset identifier should be text and pipe length should be numeric. The first length, 125.5 metres, helps check whether the CSV retained decimal precision.
+
+```{r inspect-fields, eval=FALSE}
+head(water_assets)
+dim(water_assets)
+names(water_assets)
+str(water_assets)
+```
+
+## Check data quality
+
+The script checks missing values and repeated IDs. It flags zero or negative dimensions and records where inspection did not follow installation. The strict year rule is a convention for this exercise.
+
+```{r check-inventory, eval=FALSE}
+sum(is.na(water_assets))
+sum(duplicated(water_assets$Asset_ID))
+sum(water_assets$Installation_Year >= water_assets$Inspection_Year)
+```
+
+The original run reported zero for each of these checks. A blank text string can still require a separate spreadsheet check.
+
+## Summarize condition and length
+
+Frequency tables group records by type, material and condition. Each record contributes one count. The length summary uses metres.
+
+```{r describe-inventory, eval=FALSE}
+table(water_assets$Condition_Rating)
+sum(water_assets$Length_m)
+summary(water_assets$Length_m)
+```
+
+# Outputs
+
+## Inventory summary
+
+| Output | Original result | Location |
+|---|---|---|
+| Inventory size | 20 records, 8 fields | Console |
+| Total pipe length | 5,239.9 m | Console |
+| Mean and median length | 261.995 m and 215.35 m | Console |
+| Missing values (NA) | 0 | Console |
+| Duplicate asset IDs | 0 | Console |
+| Condition counts | Good and Fair each contain five mains | Plots pane and exported PNG |
+
+The inventory includes 13 distribution mains and 7 transmission mains. Individual lengths range from 105.2 to 520.0 metres.
+
+## Condition chart
+
+Good and Fair were the most frequent ratings, with five mains each. Four mains were rated Poor and two were rated Very Poor.
+
+![Excellent 4, Good 5, Fair 5, Poor 4 and Very Poor 2.](images/water_asset_condition.png)
+
+# Reproducibility
+
+1. Open the project in RStudio. Confirm that `getwd()` points to the folder containing `water_assets.csv`.
+2. Open `water_asset_analysis.R`, select all lines and press **Ctrl+Enter** on Windows. Compare the Console summaries and the chart in **Plots** with the results above.
+3. If the data changes, update the figures in this document and export the chart to `images/water_asset_condition.png`.
+4. Open `water_asset_analysis.Rmd` and choose **Knit to HTML**. The report embeds the saved chart. Its display-only examples leave the calculations unchanged.
+
+# Verification and limitations
+
+## Cross-check the results
+
+Compare the frequencies with the Google Sheets Analysis tab by category name. Compare lengths before display rounding. A mean displayed as 262.0 m in Sheets corresponds to 261.995 m in the original R output.
+
+## Limitations
+
+The chart gives equal weight to each main. It cannot show how many metres fall into each rating. These fictional records cannot establish maintenance priorities for a real water network.

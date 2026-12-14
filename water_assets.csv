@@ -1,0 +1,21 @@
+Asset_ID,Asset_Type,Installation_Year,Material,Diameter_mm,Length_m,Condition_Rating,Inspection_Year
+WM001,Distribution Main,1998,PVC,150,125.5,3,2025
+WM002,Transmission Main,1985,Ductile Iron,600,320.0,4,2024
+WM003,Distribution Main,2015,PVC,200,145.8,1,2025
+WM004,Distribution Main,1978,Cast Iron,150,210.4,5,2024
+WM005,Transmission Main,2005,Steel,750,450.2,2,2025
+WM006,Distribution Main,2010,PVC,250,165.3,2,2025
+WM007,Transmission Main,1992,Ductile Iron,600,375.6,3,2024
+WM008,Distribution Main,1980,Cast Iron,200,185.7,4,2025
+WM009,Distribution Main,2020,PVC,150,110.5,1,2025
+WM010,Transmission Main,2000,Steel,900,520.0,3,2024
+WM011,Distribution Main,2008,Ductile Iron,300,175.4,2,2025
+WM012,Distribution Main,1975,Cast Iron,150,240.8,5,2024
+WM013,Transmission Main,2018,Steel,750,410.5,1,2025
+WM014,Distribution Main,1995,PVC,200,195.6,3,2024
+WM015,Distribution Main,1988,Ductile Iron,250,220.3,4,2025
+WM016,Transmission Main,2012,Ductile Iron,600,385.9,2,2025
+WM017,Distribution Main,2022,PVC,150,105.2,1,2025
+WM018,Distribution Main,1982,Cast Iron,200,260.7,4,2024
+WM019,Transmission Main,1990,Steel,900,480.6,3,2025
+WM020,Distribution Main,2016,PVC,250,155.9,2,2025
